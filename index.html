@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clima Studio | Weather Now</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <div class="brand">
+        <span class="brand__mark" aria-hidden="true"></span>
+        <span class="brand__name">Clima Studio</span>
+      </div>
+      <div class="hero__meta">Updated: <span id="updated">—</span></div>
+    </header>
+
+    <section class="panel">
+      <div class="panel__intro">
+        <div>
+          <p class="eyebrow">Live weather intelligence</p>
+          <h1>Know the sky before you step outside.</h1>
+          <p class="lede">Instant conditions for your location or any city worldwide. No sign-ups. No keys. Just clear, fast weather.</p>
+        </div>
+        <div class="cta">
+          <button class="ghost" id="use-location" type="button">Use my location</button>
+          <a class="link" href="#search">Manual search</a>
+        </div>
+      </div>
+
+      <form class="search" id="location-form" autocomplete="off">
+        <label class="search__label" for="city-input">City or place</label>
+        <div class="search__row" id="search">
+          <input id="city-input" name="city" placeholder="e.g., Nairobi, Berlin, Austin" aria-label="City" required>
+          <button class="primary" type="submit">Get weather</button>
+        </div>
+        <p class="helper">Tip: Try airport codes or landmarks if a city is missing.</p>
+      </form>
+
+      <div class="status" id="status" role="status" aria-live="polite"></div>
+
+      <section class="current" aria-live="polite">
+        <div class="current__main">
+          <div class="temp">
+            <div class="temp__value" id="temperature">—°</div>
+            <div class="temp__feels">Feels like <span id="feels-like">—°</span></div>
+          </div>
+          <div class="summary">
+            <p class="summary__condition" id="condition">Waiting for a location…</p>
+            <p class="summary__place" id="location-name">—</p>
+          </div>
+        </div>
+        <div class="metrics" id="metrics">
+          <article class="metric">
+            <p>Humidity</p>
+            <p class="metric__value" id="humidity">—%</p>
+          </article>
+          <article class="metric">
+            <p>Wind</p>
+            <p class="metric__value" id="wind">—</p>
+          </article>
+          <article class="metric">
+            <p>Precipitation</p>
+            <p class="metric__value" id="precip">—</p>
+          </article>
+          <article class="metric">
+            <p>Direction</p>
+            <p class="metric__value" id="direction">—</p>
+          </article>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Powered by Open-Meteo. Designed for clarity and speed.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
